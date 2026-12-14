@@ -5,7 +5,11 @@
 并发修改。租约是协作协议，不会拦截未参与的 Agent 或用户手动改文件。Skill 可供
 DSH、Codex、Claude、ZCode 和 WorkBuddy 使用。
 
-[DSH 插件](plugins/dsh-maw/README.md)提供技能入口、跨进程编辑队列和轮次收尾。用 `/maw on` 启用当前项目，用 `/maw audit` 查看残留。参见[模型与应用分工图](docs/diagrams/maw.png)和[上游依赖说明](THIRD_PARTY_NOTICES.md)。
+[DSH 插件](plugins/dsh-maw/README.md)提供技能入口、跨进程编辑队列和轮次收尾。用 `/maw on` 启用当前项目，用 `/maw audit` 查看残留。上游依赖见[依赖说明](THIRD_PARTY_NOTICES.md)。
+
+![MAW 多会话协作：模型与应用分工、编辑快路径、并发冲突处理与每轮收尾](docs/diagrams/maw.png)
+
+图的矢量版本见 [maw.svg](docs/diagrams/maw.svg)，可编辑源见 [maw.puml](docs/maw.puml)。
 
 英文摘要见 `README.md`。本文件是项目构成、使用、迁移、开发和发布的中文
 主手册。
