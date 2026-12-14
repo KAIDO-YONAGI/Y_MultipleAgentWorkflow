@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join, sep } from 'node:path'
 import { canonical } from './store.js'
@@ -6,7 +6,13 @@ import { finish, occupiedDirectories } from './cleanup.js'
 import { board, enabledRoots, renderBoard, setEnabled } from './coordination.js'
 
 export const bundle = fileURLToPath(new URL('.', import.meta.url))
-export const source = fileURLToPath(new URL('../../src/skills/multiple-agent-workflow-config/', import.meta.url))
+// A marketplace or npm install is self-contained and reads the packaged copy.
+// A repository checkout may still use the single source of truth under src/.
+export const source = (() => {
+  const packaged = fileURLToPath(new URL('skills/multiple-agent-workflow-config/', import.meta.url))
+  const checkout = fileURLToPath(new URL('../../src/skills/multiple-agent-workflow-config/', import.meta.url))
+  return existsSync(join(packaged, 'SKILL.md')) ? packaged : checkout
+})()
 
 // Use the canonical checkout so template and reference paths stay valid.
 export function registerSkills(skills) {

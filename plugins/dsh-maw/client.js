@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/maw-edit-queue',
+  id: 'dsh-maw-coordination',
   factory(require) {
     const React = require('react')
     const h = React.createElement

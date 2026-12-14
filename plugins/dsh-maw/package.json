@@ -1,19 +1,68 @@
 {
-  "name": "@local/maw-edit-queue",
-  "version": "0.2.0",
-  "private": true,
+  "name": "dsh-maw-coordination",
+  "version": "1.0.0",
+  "description": "Multi-agent coordination for DeepSeek Harness: per-file edit leases, cross-process fairness, task handoff, Git worktree delivery, Unity instance checks and per-turn cleanup. Ships the multiple-agent-workflow-config skill.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "multi-agent",
+    "lease",
+    "concurrency",
+    "worktree",
+    "unity",
+    "skill"
+  ],
+  "license": "MIT",
+  "author": "KAIDO-YONAGI",
+  "private": false,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KAIDO-YONAGI/Y_MultipleAgentWorkflow.git",
+    "directory": "plugins/dsh-maw"
+  },
+  "homepage": "https://github.com/KAIDO-YONAGI/Y_MultipleAgentWorkflow/tree/main/plugins/dsh-maw",
+  "bugs": {
+    "url": "https://github.com/KAIDO-YONAGI/Y_MultipleAgentWorkflow/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./skills/*": "./skills/*",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./assets/icon-180.png",
+    "./package.json": "./package.json"
   },
-  "files": ["*.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs", "README.md"],
+  "files": [
+    "*.js",
+    "scripts/sync-skill.mjs",
+    "skills/**",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/icon-180.png",
+    "docs",
+    "README.md"
+  ],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-api-remotes"] }
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
   },
-  "engines": { "node": ">=24.9.0" },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sync:skill": "node scripts/sync-skill.mjs"
+  }
 }

@@ -1,10 +1,16 @@
 # MAW 多会话协作
 
-DSH 在文件工具调用内协调 `edit`、`write`。普通编辑无需额外模型请求、独立进程或逐次申请。多个 DSH 会话及使用同一数据库的 CLI 客户端共享租约、任务、工作树和编辑器记录。
+包名 `dsh-maw-coordination`。DSH 在文件工具调用内协调 `edit`、`write`。普通编辑无需额外模型请求、独立进程或逐次申请。多个 DSH 会话及使用同一数据库的 CLI 客户端共享租约、任务、工作树和编辑器记录。
 
-## 在 DSH 使用
+## 安装
 
-在插件管理器添加本地目录 `plugins/dsh-maw`。本地链接依赖仓库相对位置，保留 `../../src/skills/multiple-agent-workflow-config` 作为通用 Skill 的唯一来源。主机使用 Node 24.9+，CLI 使用相同版本范围的 Node。Git 功能需要本机 Git，Unity 实时实例核查使用 Windows CIM。
+| 来源 | 方式 |
+|---|---|
+| 插件市场 | 搜索 MAW 多会话协作，一键安装 |
+| 本地目录 | 在插件管理器添加 `plugins/dsh-maw` |
+| GitHub 子目录 | `pnpm --dir <profile> add dsh-maw-coordination@github:KAIDO-YONAGI/Y_MultipleAgentWorkflow#path:/plugins/dsh-maw` |
+
+包内自带 `skills/multiple-agent-workflow-config`，安装后无需仓库其余目录。仓库内开发时优先读取包内副本；改动通用 Skill 后执行 `npm run sync:skill` 重新生成，`npm test` 会校验副本与 `src/skills/multiple-agent-workflow-config` 一致。
 
 | 入口 | 用途 |
 |---|---|

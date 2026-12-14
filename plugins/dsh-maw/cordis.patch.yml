@@ -1,6 +1,6 @@
 - insert:
-    - id: maw-edit-queue
-      name: '@local/maw-edit-queue'
+    - id: maw-coordination
+      name: 'dsh-maw-coordination'
       config:
         # Absolute project directories, for example: ['D:/Projects/MyGame']
         roots: []
