@@ -6,7 +6,9 @@ Agents share a workspace, leases coordinate concurrent modifications. Leases are
 cooperative protocol, not filesystem locks; they cannot prevent manual edits or
 changes by non-participating Agents.
 
-Chinese primary manual: [`README.cn.md`](README.cn.md)
+[Chinese primary manual](README.cn.md) · [DSH integration](plugins/dsh-maw/README.md) · [Coordination sequence diagram](docs/diagrams/maw.svg)
+
+The DSH bundle registers both skills and the `/maw` command. Run `/maw on` at the project root to coordinate edits with participating clients. `/maw audit` reports outstanding leases, worktrees and temporary directories.
 
 ## Authority boundary
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MAW Agent Coordination",
+    "description": "Use /maw on for the current project. Open MAW in the composer to inspect leases, handoffs and worktrees. Routine edits need no extra model calls."
+  }
+}

@@ -3,7 +3,9 @@
 本仓库用于分发 `multiple-agent-workflow-config` Skill。它帮助项目把经验整理成
 可路由、可维护、可跨会话复用的工作知识；多个 Agent 共用工作区时，用租约协调
 并发修改。租约是协作协议，不会拦截未参与的 Agent 或用户手动改文件。Skill 可供
-Codex、Claude、ZCode 和 WorkBuddy 使用。
+DSH、Codex、Claude、ZCode 和 WorkBuddy 使用。
+
+[DSH 插件](plugins/dsh-maw/README.md)提供技能入口、跨进程编辑队列和轮次收尾。用 `/maw on` 启用当前项目，用 `/maw audit` 查看残留。参见[模型与应用分工图](docs/diagrams/maw.png)和[上游依赖说明](THIRD_PARTY_NOTICES.md)。
 
 英文摘要见 `README.md`。本文件是项目构成、使用、迁移、开发和发布的中文
 主手册。

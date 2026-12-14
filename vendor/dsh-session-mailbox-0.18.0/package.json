@@ -1,0 +1,65 @@
+{
+  "name": "dsh-session-mailbox",
+  "version": "0.18.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "npm test"
+  },
+  "description": "Give DeepSeek Harness sessions a mailbox: nine tools for discovering sessions, sending messages, reading peer replies, and managing sessions and workspaces.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "agent",
+    "session",
+    "sessions",
+    "mailbox",
+    "messaging",
+    "multi-agent",
+    "compaction"
+  ],
+  "license": "MIT",
+  "author": "GavinMo1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GavinMo1/dsh-session-mailbox.git",
+    "directory": "."
+  },
+  "homepage": "https://github.com/GavinMo1/dsh-session-mailbox#readme",
+  "bugs": {
+    "url": "https://github.com/GavinMo1/dsh-session-mailbox/issues"
+  },
+  "type": "module",
+  "files": [
+    "index.js",
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs/",
+    "!docs/research-*.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./pure": "./lib/pure.js",
+    "./create": "./lib/create.js",
+    "./deliver": "./lib/deliver.js",
+    "./receipts": "./lib/receipts.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-rc.0 <0.3.0-0 || >=0.2.4-rc.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0 || >=0.4.0-rc.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-rc.0 <0.3.0-0 || >=0.2.4-rc.0 <0.3.0-0 || >=0.3.0-rc.0 <0.4.0-0 || >=0.4.0-rc.0",
+    "@deepseek-ai/schemastery": ">=3.19.0"
+  }
+}

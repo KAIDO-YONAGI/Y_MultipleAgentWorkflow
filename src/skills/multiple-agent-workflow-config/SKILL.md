@@ -126,6 +126,16 @@ initialization and maintenance.
 - Do not create duplicate Skill copies across clients. Determine one canonical Skill
   directory and use directory Junctions only after checking existing links.
 
+## DSH and shared client coordination
+
+When the MAW DSH bundle is active, `/maw` shows the current project and
+`maw-coordinate` supplies the shared CLI protocol. Projects using that protocol
+can rely on the Host's automatic single-file leases for `edit` and `write` inside
+enabled roots. Use explicit task leases for multi-step work, Shell, worktrees,
+Unity and other clients. Keep legacy project leases until all participants have
+coordinated their switch. Use the optional `dsh-session-mailbox` tools for
+peer notifications only. A delivery receipt never changes task ownership.
+
 ## Codex coordination adapter
 
 When running in Codex, native task communication may be used as a coordination

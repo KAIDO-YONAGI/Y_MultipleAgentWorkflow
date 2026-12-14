@@ -1,0 +1,90 @@
+@startuml
+scale 1.5
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontColor #19324B
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam sequence {
+  ArrowColor #34546B
+  ArrowFontColor #203B50
+  ArrowFontSize 14
+  LifeLineBorderColor #A1B5C4
+  ParticipantBorderColor #456679
+  ParticipantFontSize 15
+  ParticipantFontStyle bold
+  GroupBorderColor #A3B4C1
+  GroupHeaderFontColor #25455C
+  GroupFontColor #25455C
+  GroupBackgroundColor #F0F5F8
+  BoxBorderColor #E0EBF2
+  BoxFontSize 15
+  DividerBackgroundColor #E8F0F6
+  DividerBorderColor #B7CAD8
+  DividerFontColor #163F5D
+  DividerFontStyle bold
+}
+skinparam noteBackgroundColor #FFFBEE
+skinparam noteBorderColor #E2CE9B
+skinparam noteFontSize 13
+hide footbox
+title <size:22><b>MAW  多会话协作</b></size>\n<size:14>资源申请、冲突决策与每轮收尾</size>
+box "模型负责判断" #ECF1FF
+participant "任务负责人" as M #DDE7FF
+participant "协作会话" as P #DDE7FF
+end box
+box "Agent 应用负责执行" #EBF8F5
+participant "DSH 插件" as H #CDEFE7
+participant "共享协调内核" as D #CDEFE7
+participant "文件 / Git / Unity" as F #CDEFE7
+end box
+== 01   普通编辑 · 无额外模型请求 ==
+M -> H : 原有 edit / write 调用
+H -> F : 解析工作目录和真实文件
+H -> D : 一次申请所需资源
+note over H,F #EDF8F5
+读读并行，独立路径并行。父子路径有一方写入即冲突。
+冲突请求按入队顺序处理，多项资源整组申请。
+end note
+alt 无竞争 · 快路径
+  D --> H : 立即授予
+  H -> F : 依照原版本条件写入
+else 短时竞争
+  D --> H : 保留顺序，默认最多等待 3 秒
+  H -> F : 获准后复核版本，仅匹配时写入
+end
+H -> D : 工具结束即释放，取消或异常同样释放
+H --> M : 返回结果，超时或版本变化时提示重读
+== 02   持续冲突 · 模型选择策略 ==
+opt 任务仍受阻
+  M -> M : 评估语义冲突、基线和验收条件
+  alt 范围过大
+    M -> D : 释放多余范围，重新申请精确资源
+  else 可独立验证
+    M -> D : 申请独立工作树
+    D -> F : 从明确基线创建，登记交付提交
+    M -> P : 通知整合者审阅差异与测试
+    P -> D : 获授权后确认完整提交号
+    D -> F : 核对基线与工作区，仅快进合入
+  else 同一逻辑需要串行执行
+    M -> D : 登记转交目标和验收条件
+    M -> P : 邮箱通知，投递回执不改变执行者
+    P -> D : 确认接收，持有相应租约后执行
+    P --> M : 交付证据，负责人验收或退回
+  end
+end
+note over H,F #EDF8F5
+Unity 先核对实例和项目，再申请资源。资产与 .meta 绑定。
+ParrelSync 共享目录按真实路径协调，各实例单独占用。
+end note
+== 03   每轮结束 · DSH 自动检查 ==
+H -> D : turn/end 按会话检查，释放轮次租约
+D -> F : 核对归属、占用、目录身份和 Git 状态
+alt 满足回收条件
+  D -> F : 回收空脚手架和已授权、已合入的干净工作树
+else 有改动、未合入、仍占用或跨轮任务
+  D -> D : 保留资源并记录原因
+end
+D --> H : 收尾报告
+H --> M : /maw 查看状态，/maw audit 复核
+@enduml

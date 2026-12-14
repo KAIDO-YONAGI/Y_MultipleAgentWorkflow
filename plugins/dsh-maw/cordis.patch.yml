@@ -1,0 +1,7 @@
+- insert:
+    - id: maw-edit-queue
+      name: '@local/maw-edit-queue'
+      config:
+        # Absolute project directories, for example: ['D:/Projects/MyGame']
+        roots: []
+        waitMs: 3000
